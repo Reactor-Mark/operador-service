@@ -1,0 +1,28 @@
+server:
+  port: ${PORT:8081}
+
+spring:
+  application:
+    name: operador-service
+  datasource:
+    url: jdbc:mysql://root:qGnrsaUeeBBCOtompiOegwYqxZMTtnRr@shinkansen.proxy.rlwy.net:52422/railway
+    username: root
+    password: 3306
+
+  jpa:
+    hibernate:
+      ddl-auto: update # crea tablas automáticamente
+    show-sql: true # imprime las queries en consola
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+
+  cloud:
+    feign:
+      hystrix:
+        enabled: false
+
+eureka:
+  client:
+    service-url:
+      defaultZone: https://eureka-server-production-6564.up.railway.app/eureka/
+    register-with-eureka: true
+    fetch-registry: true
