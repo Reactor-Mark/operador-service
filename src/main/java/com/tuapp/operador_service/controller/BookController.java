@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@CrossOrigin(origins = "https://online-library-smoky.vercel.app")
 @RestController
 @RequestMapping("/books")
 public class BookController {
